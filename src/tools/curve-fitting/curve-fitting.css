@@ -1,0 +1,262 @@
+/* Curve fitting tool — generic element selectors are scoped to .curve-fitting */
+.curve-fitting {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .curve-fitting { gap: 2rem; }
+}
+
+.curve-fitting h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #f8fafc;
+}
+
+.curve-fitting h1 span {
+  color: #6366f1;
+}
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+  background: #1e2130;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  border: 1px solid #2d3148;
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+
+.controls--editing {
+  border-color: #f59e0b;
+}
+
+.btn-cancel-edit {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: none;
+  border: none;
+  color: #64748b;
+  font-size: 0.85rem;
+  padding: 2px 6px;
+  cursor: pointer;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btn-cancel-edit:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.curve-fitting label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94a3b8;
+}
+
+.curve-fitting input[type="number"],
+.curve-fitting select {
+  background: #0f1117;
+  border: 1px solid #2d3148;
+  color: #f1f5f9;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  width: 100px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.curve-fitting input[type="number"]:focus,
+.curve-fitting select:focus {
+  border-color: #6366f1;
+}
+
+.curve-fitting select { width: 200px; cursor: pointer; }
+
+.curve-fitting button {
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.curve-fitting button:active { transform: scale(0.97); }
+
+.btn-add    { background: #6366f1; color: #fff; }
+.btn-add:hover { background: #4f52d9; }
+
+.btn-update { background: #f59e0b; color: #1a1200; }
+.btn-update:hover { background: #d97706; }
+
+.btn-clear  { background: #2d3148; color: #94a3b8; }
+.btn-clear:hover { background: #374160; color: #e2e8f0; }
+
+/* ── Point list ── */
+.point-list-wrap {
+  width: 100%;
+  max-width: 900px;
+}
+
+.point-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.point-list-header span {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.point-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 2rem;
+}
+
+.point-tag {
+  background: #1e2130;
+  border: 1px solid #2d3148;
+  border-radius: 6px;
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  color: #a5b4fc;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.point-tag:hover {
+  border-color: #6366f1;
+  background: #252840;
+}
+
+.point-tag.editing {
+  border-color: #f59e0b;
+  background: #2a2416;
+  color: #fcd34d;
+}
+
+.point-tag .remove-btn {
+  background: none;
+  border: none;
+  color: #475569;
+  font-size: 0.75rem;
+  padding: 0;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.point-tag .remove-btn:hover { color: #ef4444; }
+
+/* ── Canvas ── */
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #2d3148;
+  background: #141726;
+}
+
+.canvas-wrap canvas {
+  display: block;
+  width: 100%;
+}
+
+.equation-badge {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(15, 17, 23, 0.85);
+  border: 1px solid #2d3148;
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+  color: #a5b4fc;
+  backdrop-filter: blur(4px);
+  max-width: 360px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.r2-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  background: rgba(15, 17, 23, 0.85);
+  border: 1px solid #2d3148;
+  border-radius: 8px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+  color: #6ee7b7;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Hint ── */
+.hint {
+  font-size: 0.78rem;
+  color: #475569;
+  text-align: center;
+}
+
+/* ── Mobile overrides ── */
+@media (max-width: 600px) {
+  .curve-fitting h1 {
+    font-size: 1.4rem;
+  }
+
+  .controls {
+    padding: 1.25rem 1rem;
+    gap: 1rem;
+  }
+
+  .point-list-wrap {
+    margin-top: 0.25rem;
+  }
+
+  .point-list {
+    gap: 0.5rem;
+  }
+
+  .point-tag {
+    font-size: 0.85rem;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .hint {
+    font-size: 0.72rem;
+    padding: 0 0.5rem;
+  }
+}

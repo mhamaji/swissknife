@@ -1,78 +1,71 @@
-import { useState } from 'react'
-import { useLocalStorage } from './useLocalStorage'
-import Controls from './Controls'
-import PointList from './PointList'
-import Canvas from './Canvas'
+import { Suspense, useEffect } from 'react'
+import { tools, findTool } from './tools'
+import { useHashRoute } from './shared/useHashRoute'
+
+const APP_NAME = 'Hamaji Tools'
 
 export default function App() {
-  const [points,  setPoints]  = useLocalStorage('curve-fitting-points', [])
-  const [fitType, setFitType] = useLocalStorage('curve-fitting-fit', 'linear')
+  const route = useHashRoute()
+  const tool = findTool(route)
 
-  // Edit state — not persisted, resets on page load
-  const [editingIndex, setEditingIndex] = useState(-1)
-  const [editValues,   setEditValues]   = useState({ x: '', y: '' })
-
-  // ─── Point mutations ──────────────────────────────────────────────────────
-  function handleSubmit(x, y) {
-    if (editingIndex >= 0) {
-      // Update existing point
-      setPoints(prev => prev.map((p, i) => i === editingIndex ? { x, y } : p))
-      cancelEdit()
-    } else {
-      // Add new point
-      setPoints(prev => [...prev, { x, y }])
-    }
-  }
-
-  function handleRemove(i) {
-    setPoints(prev => prev.filter((_, idx) => idx !== i))
-    if (editingIndex === i) cancelEdit()
-    else if (editingIndex > i) setEditingIndex(idx => idx - 1)
-  }
-
-  function handleClear() {
-    setPoints([])
-    cancelEdit()
-  }
-
-  // ─── Edit helpers ─────────────────────────────────────────────────────────
-  function startEdit(i) {
-    setEditingIndex(i)
-    setEditValues({ x: String(points[i].x), y: String(points[i].y) })
-  }
-
-  function cancelEdit() {
-    setEditingIndex(-1)
-    setEditValues({ x: '', y: '' })
-  }
+  useEffect(() => {
+    document.title = tool ? `${tool.name} · ${APP_NAME}` : APP_NAME
+  }, [tool])
 
   return (
     <>
-      <h1>Curve <span>Fitting</span></h1>
+      <header className="app-header">
+        <a href="#/" className="app-brand">hamaji<span>tools</span></a>
+        <nav className="app-nav">
+          {tools.map(t => (
+            <a
+              key={t.id}
+              href={`#/${t.id}`}
+              className={t.id === route ? 'active' : undefined}
+              aria-current={t.id === route ? 'page' : undefined}
+            >
+              {t.name}
+            </a>
+          ))}
+        </nav>
+      </header>
 
-      <Controls
-        fitType={fitType}
-        onFitChange={setFitType}
-        editingIndex={editingIndex}
-        editValues={editValues}
-        onEditValuesChange={setEditValues}
-        onSubmit={handleSubmit}
-        onClearAll={handleClear}
-        onCancelEdit={cancelEdit}
-      />
-
-      <PointList
-        points={points}
-        editingIndex={editingIndex}
-        onEdit={startEdit}
-        onRemove={handleRemove}
-      />
-
-      <Canvas points={points} fitType={fitType} />
-
-      <p className="hint">
-        Hover over the graph to inspect coordinates — snaps to data points within 20px
-      </p>
+      <main className="app-main">
+        {tool ? (
+          <Suspense fallback={<p className="app-loading">Loading…</p>}>
+            <tool.component />
+          </Suspense>
+        ) : route ? (
+          <NotFound />
+        ) : (
+          <Home />
+        )}
+      </main>
     </>
+  )
+}
+
+function Home() {
+  return (
+    <section className="home">
+      <h1 className="home-title">Tools</h1>
+      <div className="tool-grid">
+        {tools.map(t => (
+          <a key={t.id} href={`#/${t.id}`} className="tool-card">
+            <h2>{t.name}</h2>
+            <p>{t.description}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function NotFound() {
+  return (
+    <section className="home">
+      <h1 className="home-title">Tool not found</h1>
+      <p className="home-text"><a href="#/">Back to all tools</a></p>
+    </section>
   )
 }
