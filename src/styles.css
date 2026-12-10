@@ -91,8 +91,7 @@ a { color: #a5b4fc; }
 .tool-card {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.25rem 1.5rem;
+  overflow: hidden;
   background: #1e2130;
   border: 1px solid #2d3148;
   border-radius: 12px;
@@ -101,6 +100,24 @@ a { color: #a5b4fc; }
 }
 
 .tool-card:hover { border-color: #6366f1; background: #252840; }
+
+.tool-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-bottom: 1px solid #2d3148;
+  transition: transform 0.25s;
+}
+
+.tool-card:hover .tool-card-image { transform: scale(1.03); }
+
+.tool-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem 1.25rem;
+}
 
 .tool-card h2 { font-size: 1.05rem; color: #f8fafc; }
 .tool-card p  { font-size: 0.85rem; color: #94a3b8; line-height: 1.45; }

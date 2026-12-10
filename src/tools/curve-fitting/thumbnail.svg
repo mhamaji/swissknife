@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <rect width="320" height="180" fill="#141726"/>
+  <g stroke="#232741" stroke-width="1">
+    <path d="M40 30H300M40 65H300M40 100H300M40 135H300"/>
+    <path d="M80 20V150M130 20V150M180 20V150M230 20V150M280 20V150"/>
+  </g>
+  <path d="M40 150H300M40 20V150" stroke="#3a3f5c" stroke-width="1.5"/>
+  <path d="M45 142 C 110 138, 160 120, 200 92 S 265 36, 296 24" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#a5b4fc">
+    <circle cx="60" cy="134" r="4.5"/><circle cx="88" cy="141" r="4.5"/><circle cx="112" cy="128" r="4.5"/>
+    <circle cx="140" cy="126" r="4.5"/><circle cx="165" cy="108" r="4.5"/><circle cx="192" cy="104" r="4.5"/>
+    <circle cx="215" cy="74" r="4.5"/><circle cx="240" cy="66" r="4.5"/><circle cx="262" cy="40" r="4.5"/>
+    <circle cx="286" cy="34" r="4.5"/>
+  </g>
+  <rect x="52" y="28" width="96" height="22" rx="6" fill="#0f1117" stroke="#2d3148"/>
+  <text x="100" y="43" fill="#6ee7b7" font-family="ui-monospace, Menlo, monospace" font-size="11" text-anchor="middle">R² = 0.98</text>
+</svg>

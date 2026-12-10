@@ -52,8 +52,11 @@ function Home() {
       <div className="tool-grid">
         {tools.map(t => (
           <a key={t.id} href={`#/${t.id}`} className="tool-card">
-            <h2>{t.name}</h2>
-            <p>{t.description}</p>
+            {t.image && <img src={t.image} alt="" className="tool-card-image" />}
+            <div className="tool-card-text">
+              <h2>{t.name}</h2>
+              <p>{t.description}</p>
+            </div>
           </a>
         ))}
       </div>
