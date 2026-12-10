@@ -14,6 +14,12 @@ export const tools = [
     description: 'Plot points and fit linear, quadratic, exponential or logarithmic curves.',
     component: lazy(() => import('./curve-fitting/CurveFitting')),
   },
+  {
+    id: 'notes',
+    name: 'Notes',
+    description: 'Quick plain-text notes, saved in this browser.',
+    component: lazy(() => import('./notes/Notes')),
+  },
 ]
 
 export function findTool(id) {
