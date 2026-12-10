@@ -2,7 +2,7 @@ import { Suspense, useEffect } from 'react'
 import { tools, findTool } from './tools'
 import { useHashRoute } from './shared/useHashRoute'
 
-const APP_NAME = 'Hamaji Tools'
+const APP_NAME = 'Hamaji Swissknife'
 
 export default function App() {
   const route = useHashRoute()
@@ -15,7 +15,7 @@ export default function App() {
   return (
     <>
       <header className="app-header">
-        <a href="#/" className="app-brand">hamaji<span>tools</span></a>
+        <a href="#/" className="app-brand">hamaji<span>swissknife</span></a>
         <nav className="app-nav">
           {tools.map(t => (
             <a

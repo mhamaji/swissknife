@@ -1,14 +1,14 @@
-# hamaji-tools
+# hamaji-swissknife
 
 A collection of small browser tools in one app.
 
-**Live site:** https://mhamaji.github.io/hamaji-tools/
+**Live site:** https://mhamaji.github.io/swissknife/
 
 ## Tools
 
-- **[Curve Fitting](https://mhamaji.github.io/hamaji-tools/#/curve-fitting)**: plot points and fit linear, quadratic, exponential or logarithmic curves.
-- **[Notes](https://mhamaji.github.io/hamaji-tools/#/notes)**: quick plain-text notes.
-- **[HTTP Client](https://mhamaji.github.io/hamaji-tools/#/http-client)**: build and send HTTP requests, with saved requests and history.
+- **[Curve Fitting](https://mhamaji.github.io/swissknife/#/curve-fitting)**: plot points and fit linear, quadratic, exponential or logarithmic curves.
+- **[Notes](https://mhamaji.github.io/swissknife/#/notes)**: quick plain-text notes.
+- **[HTTP Client](https://mhamaji.github.io/swissknife/#/http-client)**: build and send HTTP requests, with saved requests and history.
 
 All tools save their data in your browser's local storage. The app has no backend: the HTTP Client sends requests straight from your browser to the URLs you enter.
 
