@@ -20,6 +20,12 @@ export const tools = [
     description: 'Quick plain-text notes, saved in this browser.',
     component: lazy(() => import('./notes/Notes')),
   },
+  {
+    id: 'http-client',
+    name: 'HTTP Client',
+    description: 'Build and send HTTP requests, inspect responses, and keep saved requests and history.',
+    component: lazy(() => import('./http-client/HttpClient')),
+  },
 ]
 
 export function findTool(id) {

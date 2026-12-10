@@ -8,8 +8,9 @@ A collection of small browser tools in one app.
 
 - **[Curve Fitting](https://mhamaji.github.io/hamaji-tools/#/curve-fitting)**: plot points and fit linear, quadratic, exponential or logarithmic curves.
 - **[Notes](https://mhamaji.github.io/hamaji-tools/#/notes)**: quick plain-text notes.
+- **[HTTP Client](https://mhamaji.github.io/hamaji-tools/#/http-client)**: build and send HTTP requests, with saved requests and history.
 
-Both tools save their data in your browser's local storage. Nothing is sent to a server.
+All tools save their data in your browser's local storage. The app has no backend: the HTTP Client sends requests straight from your browser to the URLs you enter.
 
 ## Development
 
